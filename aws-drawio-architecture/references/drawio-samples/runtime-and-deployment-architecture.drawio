@@ -1,0 +1,452 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" pages="2" compressed="false">
+  <diagram id="runtime" name="01 実行・データ経路">
+    <mxGraphModel dx="1565" dy="873" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" style="" />
+        <mxCell id="1" parent="0" style="" />
+        <mxCell id="p1-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=24;fontStyle=1;" value="Workmate — 実行・データ経路" vertex="1">
+          <mxGeometry height="40" width="900" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="local" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#5F6B7A;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingTop=14;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#232F3E;container=1;recursiveResize=0;collapsible=0;" value="ローカル環境" vertex="1">
+          <mxGeometry height="790" width="440" x="30" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="local-user" parent="local" style="ellipse;whiteSpace=wrap;html=1;fillColor=#5F6B7A;strokeColor=#232F3E;strokeWidth=2;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#ffffff;" value="User" vertex="1">
+          <mxGeometry height="56" width="56" x="45" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="local-user-label" parent="local" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="利用者" vertex="1">
+          <mxGeometry height="28" width="110" x="18" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="local-browser" parent="local" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3F8;strokeColor=#147EBA;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#232F3E;" value="Browser&lt;br&gt;assistant-ui / AG-UI Client" vertex="1">
+          <mxGeometry height="90" width="230" x="150" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="local-bff" parent="local" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3F8;strokeColor=#147EBA;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#232F3E;" value="Next.js Frontend / BFF&lt;br&gt;POST /api/runtime/invocations" vertex="1">
+          <mxGeometry height="100" width="290" x="105" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="local-bff-note" parent="local" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="認証・認可 / tenant境界&lt;br&gt;AG-UI SSEを変換せず中継&lt;br&gt;SigV4: workmate-local-bff-invocation" vertex="1">
+          <mxGeometry height="78" width="185" x="10" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="local-db" parent="local" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#4D7CFE;strokeColor=#2947A9;fontColor=#ffffff;fontFamily=Arial;fontSize=13;fontStyle=1;" value="PostgreSQL 18.4&lt;br&gt;workmate" vertex="1">
+          <mxGeometry height="100" width="180" x="160" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="local-db-note" parent="local" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="ai_chat: workmate_app / RLS&lt;br&gt;auth_local: workmate_auth / sessions・users" vertex="1">
+          <mxGeometry height="64" width="250" x="125" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="e-user-browser" edge="1" parent="local" source="local-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1;exitY=0.536;entryX=0;entryY=0.5;" target="local-browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-browser-bff" edge="1" parent="local" source="local-browser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.5;exitY=1;entryX=0.552;entryY=0;" target="local-bff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-browser-bff-label" parent="local" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=11;" value="localhost:3000&lt;br&gt;workmate_session Cookie&lt;br&gt;AG-UI request / SSE" vertex="1">
+          <mxGeometry height="66" width="95" x="25.5" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bff-db" edge="1" parent="local" source="local-bff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0.35;exitY=1;entryX=0.26;entryY=0;" target="local-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bff-db-label" parent="local" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Session read&lt;br&gt;workmate_auth" vertex="1">
+          <mxGeometry height="48" width="170" x="15" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bff-db-data" edge="1" parent="local" source="local-bff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.6724137931;exitY=1;entryX=0.7777777778;entryY=0;" target="local-db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bff-db-data-label" parent="local" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Tenant data read/write&lt;br&gt;workmate_app&lt;br&gt;tenantId + userId" vertex="1">
+          <mxGeometry height="54" width="125" x="305" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#879596;strokeWidth=2;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#232F3E;container=1;recursiveResize=0;collapsible=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="790" width="1060" x="500" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud-icon" parent="cloud" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FAWS-Cloud_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FAWS-Cloud_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%23242F3E%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M28.993%2C27.9952689%20L11.487%2C27.9762689%20C9.121%2C27.9742689%207.154%2C26.1292689%207.012%2C23.7752689%20C7.004%2C23.6522689%207%2C23.5262689%207%2C23.3972689%20C7%2C20.2992689%209.091%2C19.2872689%2010.337%2C18.9592689%20C10.577%2C18.8962689%2010.735%2C18.6662689%2010.707%2C18.4192689%20C10.676%2C18.1492689%2010.659%2C17.8752689%2010.659%2C17.5962689%20C10.659%2C15.1322689%2012.308%2C12.4822689%2014.415%2C11.5632689%20C15.359%2C11.1502689%2016.232%2C10.9862689%2017.023%2C10.9862689%20C19.276%2C10.9862689%2020.867%2C12.3152689%2021.561%2C13.0332689%20C22.329%2C13.8262689%2022.927%2C14.8382689%2023.34%2C16.0422689%20C23.4%2C16.2192689%2023.555%2C16.3472689%2023.74%2C16.3742689%20C23.918%2C16.4012689%2024.109%2C16.3232689%2024.219%2C16.1712689%20C24.807%2C15.3502689%2025.766%2C14.9822689%2026.659%2C15.2392689%20C27.782%2C15.5602689%2028.516%2C16.7272689%2028.62%2C18.3072689%20C28.578%2C18.5762689%2028.759%2C18.8292689%2029.027%2C18.8772689%20C30.222%2C19.0892689%2033%2C19.9572689%2033%2C23.4402689%20C33%2C27.5892689%2029.114%2C27.9822689%2028.993%2C27.9952689%20M29.594%2C17.9742689%20C29.379%2C16.0672689%2028.4%2C14.6962689%2026.934%2C14.2782689%20C25.899%2C13.9822689%2024.811%2C14.2452689%2023.989%2C14.9502689%20C23.553%2C13.9362689%2022.979%2C13.0602689%2022.28%2C12.3382689%20C20.023%2C10.0052689%2016.933%2C9.37226889%2014.014%2C10.6462689%20C11.531%2C11.7302689%209.659%2C14.7182689%209.659%2C17.5962689%20C9.659%2C17.7702689%209.665%2C17.9432689%209.676%2C18.1142689%20C8.319%2C18.5732689%206%2C19.8752689%206%2C23.3972689%20C6%2C23.5492689%206.004%2C23.6962689%206.014%2C23.8382689%20C6.188%2C26.7162689%208.593%2C28.9732689%2011.486%2C28.9762689%20L29.034%2C28.9932689%20C29.084%2C28.9892689%2034%2C28.5192689%2034%2C23.4402689%20C34%2C19.5022689%2031.003%2C18.3142689%2029.594%2C17.9742689%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry height="32" width="32" as="geometry" />
+        </mxCell>
+        <mxCell id="account" parent="cloud" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#147EBA;strokeWidth=2;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#147EBA;container=1;recursiveResize=0;collapsible=0;" value="AWS account" vertex="1">
+          <mxGeometry height="700" width="720" x="30" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="account-icon" parent="account" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FAWS-Account_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FAWS-Account_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%23E7157B%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M24.5%2C22%20C26.43%2C22%2028%2C23.57%2028%2C25.5%20C28%2C27.43%2026.43%2C29%2024.5%2C29%20C22.57%2C29%2021%2C27.43%2021%2C25.5%20C21%2C23.57%2022.57%2C22%2024.5%2C22%20L24.5%2C22%20Z%20M24.5%2C30%20C26.981%2C30%2029%2C27.981%2029%2C25.5%20C29%2C23.019%2026.981%2C21%2024.5%2C21%20C22.019%2C21%2020%2C23.019%2020%2C25.5%20C20%2C27.981%2022.019%2C30%2024.5%2C30%20L24.5%2C30%20Z%20M26.023%2C10.88%20L29.084%2C17%20L22.963%2C17%20L26.023%2C10.88%20Z%20M22.154%2C18%20L29.893%2C18%20C30.065%2C18%2030.227%2C17.91%2030.318%2C17.763%20C30.409%2C17.615%2030.417%2C17.432%2030.34%2C17.276%20L26.471%2C9.538%20C26.301%2C9.2%2025.746%2C9.2%2025.576%2C9.538%20L21.707%2C17.276%20C21.63%2C17.432%2021.638%2C17.615%2021.729%2C17.763%20C21.82%2C17.91%2021.981%2C18%2022.154%2C18%20L22.154%2C18%20Z%20M11%2C23%20L18%2C23%20L18%2C16%20L11%2C16%20L11%2C23%20Z%20M10.5%2C24%20L18.5%2C24%20C18.776%2C24%2019%2C23.776%2019%2C23.5%20L19%2C15.5%20C19%2C15.224%2018.776%2C15%2018.5%2C15%20L10.5%2C15%20C10.224%2C15%2010%2C15.224%2010%2C15.5%20L10%2C23.5%20C10%2C23.776%2010.224%2C24%2010.5%2C24%20L10.5%2C24%20Z%20M8%2C32%20L32%2C32%20L32%2C8%20L8%2C8%20L8%2C32%20Z%20M32.5%2C7%20L7.5%2C7%20C7.224%2C7%207%2C7.224%207%2C7.5%20L7%2C32.5%20C7%2C32.776%207.224%2C33%207.5%2C33%20L32.5%2C33%20C32.776%2C33%2033%2C32.776%2033%2C32.5%20L33%2C7.5%20C33%2C7.224%2032.776%2C7%2032.5%2C7%20L32.5%2C7%20Z%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry height="32" width="32" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="account" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#00A4A6;strokeWidth=2;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#007F80;container=1;recursiveResize=0;collapsible=0;" value="AWS Region — us-east-1" vertex="1">
+          <mxGeometry height="600" width="680" x="20" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="region-icon" parent="region" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FRegion_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FRegion_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%2300A4A6%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M14%2C20.026%20L14%2C11.026%20L29.293%2C11.026%20L25.146%2C15.172%20C24.951%2C15.368%2024.951%2C15.684%2025.146%2C15.88%20L29.293%2C20.026%20L14%2C20.026%20Z%20M26.207%2C15.526%20L30.854%2C10.88%20C30.996%2C10.736%2031.039%2C10.522%2030.962%2C10.335%20C30.885%2C10.148%2030.702%2C10.026%2030.5%2C10.026%20L14%2C10.026%20L14%2C8.97%20C14.596%2C8.76%2015.026%2C8.198%2015.026%2C7.531%20C15.026%2C6.687%2014.34%2C6%2013.495%2C6%20C12.65%2C6%2011.963%2C6.687%2011.963%2C7.531%20C11.963%2C8.201%2012.398%2C8.766%2013%2C8.973%20L13%2C33.026%20L10%2C33.026%20L10%2C34.026%20L17%2C34.026%20L17%2C33.026%20L14%2C33.026%20L14%2C21.026%20L30.5%2C21.026%20C30.702%2C21.026%2030.885%2C20.904%2030.962%2C20.717%20C31.039%2C20.53%2030.996%2C20.316%2030.854%2C20.172%20L26.207%2C15.526%20Z%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry height="32" width="32" as="geometry" />
+        </mxCell>
+        <mxCell id="agentcore" parent="region" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock_agentcore;" value="" vertex="1">
+          <mxGeometry height="56" width="56" x="110" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="agentcore-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Amazon Bedrock&lt;br&gt;AgentCore" vertex="1">
+          <mxGeometry height="34" width="160" x="58" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="agentcore-note" parent="region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Runtime: workmate&lt;br&gt;protocolConfiguration=AGUI / PUBLIC / Node.js 22&lt;br&gt;execution role: workmate-runtime-execution" vertex="1">
+          <mxGeometry height="68" width="200" x="38" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrock" parent="region" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" value="" vertex="1">
+          <mxGeometry height="56" width="56" x="400" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrock-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Amazon Bedrock" vertex="1">
+          <mxGeometry height="34" width="150" x="353" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrock-note" parent="region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Inference profile&lt;br&gt;us.amazon.nova-2-lite-v1:0" vertex="1">
+          <mxGeometry height="52" width="150" x="353" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch" parent="region" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" value="" vertex="1">
+          <mxGeometry height="56" width="56" x="520" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Amazon CloudWatch" vertex="1">
+          <mxGeometry height="34" width="150" x="473" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch-note" parent="region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="AgentCore logs / metrics" vertex="1">
+          <mxGeometry height="52" width="150" x="473" y="524" as="geometry" />
+        </mxCell>
+        <mxCell id="xray" parent="region" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.xray;" value="" vertex="1">
+          <mxGeometry height="56" width="56" x="300" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="xray-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="AWS X-Ray" vertex="1">
+          <mxGeometry height="34" width="150" x="253" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="xray-note" parent="region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Runtime trace telemetry" vertex="1">
+          <mxGeometry height="52" width="150" x="253" y="524" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bff-runtime-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="InvokeAgentRuntime&lt;br&gt;AG-UI SSE" vertex="1">
+          <mxGeometry height="52" width="100" x="5" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e-runtime-bedrock" edge="1" parent="region" source="agentcore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" target="bedrock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-runtime-bedrock-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="InvokeModelWithResponseStream&lt;br&gt;workmate-runtime-execution" vertex="1">
+          <mxGeometry height="48" width="200" x="180" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e-runtime-cloudwatch" edge="1" parent="region" source="agentcore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.65;entryX=0.5;entryY=0;" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="268" y="156" />
+              <mxPoint x="268" y="355" />
+              <mxPoint x="548" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-runtime-cloudwatch-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="logs / metrics&lt;br&gt;workmate-runtime-execution" vertex="1">
+          <mxGeometry height="42" width="180" x="450" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="e-runtime-xray" edge="1" parent="region" source="agentcore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.8;entryX=0.5;entryY=0;" target="xray">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="165" />
+              <mxPoint x="240" y="385" />
+              <mxPoint x="328" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-runtime-xray-label" parent="region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="traces&lt;br&gt;workmate-runtime-execution" vertex="1">
+          <mxGeometry height="42" width="150" x="280" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="cross-region" parent="cloud" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#00A4A6;strokeWidth=1.5;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingTop=0;spacingLeft=52;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#007F80;container=1;recursiveResize=0;collapsible=0;" value="AWS-managed cross-Region inference targets" vertex="1">
+          <mxGeometry height="250" width="240" x="780" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="cross-region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F7F4;strokeColor=#01A88D;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#232F3E;" value="Amazon Nova 2 Lite" vertex="1">
+          <mxGeometry height="55" width="130" x="22" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="model-regions" parent="cross-region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="us-east-1&lt;br&gt;us-east-2&lt;br&gt;us-west-2" vertex="1">
+          <mxGeometry height="82" width="130" x="22" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="cross-region-group-icon" parent="cross-region" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FRegion_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FRegion_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%2300A4A6%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M14%2C20.026%20L14%2C11.026%20L29.293%2C11.026%20L25.146%2C15.172%20C24.951%2C15.368%2024.951%2C15.684%2025.146%2C15.88%20L29.293%2C20.026%20L14%2C20.026%20Z%20M26.207%2C15.526%20L30.854%2C10.88%20C30.996%2C10.736%2031.039%2C10.522%2030.962%2C10.335%20C30.885%2C10.148%2030.702%2C10.026%2030.5%2C10.026%20L14%2C10.026%20L14%2C8.97%20C14.596%2C8.76%2015.026%2C8.198%2015.026%2C7.531%20C15.026%2C6.687%2014.34%2C6%2013.495%2C6%20C12.65%2C6%2011.963%2C6.687%2011.963%2C7.531%20C11.963%2C8.201%2012.398%2C8.766%2013%2C8.973%20L13%2C33.026%20L10%2C33.026%20L10%2C34.026%20L17%2C34.026%20L17%2C33.026%20L14%2C33.026%20L14%2C21.026%20L30.5%2C21.026%20C30.702%2C21.026%2030.885%2C20.904%2030.962%2C20.717%20C31.039%2C20.53%2030.996%2C20.316%2030.854%2C20.172%20L26.207%2C15.526%20Z%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry height="32" width="32" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bedrock-model" edge="1" parent="cloud" source="bedrock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" target="model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bedrock-model-label" parent="cloud" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="cross-region inference" vertex="1">
+          <mxGeometry height="28" width="150" x="520" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bff-runtime" edge="1" parent="1" source="local-bff" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;" target="agentcore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="deployment" name="02 デプロイ・管理経路">
+    <mxGraphModel dx="1750" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="d0" style="" />
+        <mxCell id="d1" parent="d0" style="" />
+        <mxCell id="p2-title" parent="d1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=24;fontStyle=1;" value="Workmate — 標準CDKデプロイ・管理経路" vertex="1">
+          <mxGeometry x="30" y="20" width="900" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="dev" parent="d1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#5F6B7A;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingTop=14;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#232F3E;container=1;recursiveResize=0;collapsible=0;" value="開発・デプロイ端末" vertex="1">
+          <mxGeometry x="30" y="100" width="280" height="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="dev-box" parent="dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F3F8;strokeColor=#147EBA;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#232F3E;" value="Node.js 24 / npm 11&lt;br&gt;AWS CLI v2 / AWS CDK" vertex="1">
+          <mxGeometry x="40" y="90" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime-src" parent="dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F3F3;strokeColor=#5F6B7A;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontColor=#232F3E;" value="runtime/src&lt;br&gt;esbuild → CodeZip&lt;br&gt;SHA-256 immutable key" vertex="1">
+          <mxGeometry x="40" y="250" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-script" parent="dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F3F3;strokeColor=#5F6B7A;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontColor=#232F3E;" value="scripts/deployment.mjs&lt;br&gt;deploy: upload / synth / change set / execute&lt;br&gt;prepare-local-bff: AssumeRole / credentials write" vertex="1">
+          <mxGeometry x="40" y="430" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="local-creds" parent="dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontFamily=Arial;fontSize=12;fontColor=#232F3E;" value=".local-aws/credentials&lt;br&gt;Local BFF用・有効期間1時間&lt;br&gt;read-only mount" vertex="1">
+          <mxGeometry x="40" y="650" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="foundation-admin" parent="dev" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#232F3E;" value="Admin-reviewed foundation profile&lt;br&gt;AWS_FOUNDATION_PROFILE&lt;br&gt;CloudFormation → WorkmateIamFoundationStack" vertex="1">
+          <mxGeometry x="40" y="780" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d-src-script" parent="dev" source="runtime-src" target="deploy-script" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-script-creds" parent="dev" source="deploy-script" target="local-creds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-script-creds-label" parent="d1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="prepare-local-bff&lt;br&gt;1-hour temporary credentials" vertex="1">
+          <mxGeometry x="175" y="700" width="120" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cloud" parent="d1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#879596;strokeWidth=2;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#232F3E;container=1;recursiveResize=0;collapsible=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry x="350" y="100" width="1300" height="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cloud-icon" parent="d-cloud" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FAWS-Cloud_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FAWS-Cloud_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%23242F3E%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M28.993%2C27.9952689%20L11.487%2C27.9762689%20C9.121%2C27.9742689%207.154%2C26.1292689%207.012%2C23.7752689%20C7.004%2C23.6522689%207%2C23.5262689%207%2C23.3972689%20C7%2C20.2992689%209.091%2C19.2872689%2010.337%2C18.9592689%20C10.577%2C18.8962689%2010.735%2C18.6662689%2010.707%2C18.4192689%20C10.676%2C18.1492689%2010.659%2C17.8752689%2010.659%2C17.5962689%20C10.659%2C15.1322689%2012.308%2C12.4822689%2014.415%2C11.5632689%20C15.359%2C11.1502689%2016.232%2C10.9862689%2017.023%2C10.9862689%20C19.276%2C10.9862689%2020.867%2C12.3152689%2021.561%2C13.0332689%20C22.329%2C13.8262689%2022.927%2C14.8382689%2023.34%2C16.0422689%20C23.4%2C16.2192689%2023.555%2C16.3472689%2023.74%2C16.3742689%20C23.918%2C16.4012689%2024.109%2C16.3232689%2024.219%2C16.1712689%20C24.807%2C15.3502689%2025.766%2C14.9822689%2026.659%2C15.2392689%20C27.782%2C15.5602689%2028.516%2C16.7272689%2028.62%2C18.3072689%20C28.578%2C18.5762689%2028.759%2C18.8292689%2029.027%2C18.8772689%20C30.222%2C19.0892689%2033%2C19.9572689%2033%2C23.4402689%20C33%2C27.5892689%2029.114%2C27.9822689%2028.993%2C27.9952689%20M29.594%2C17.9742689%20C29.379%2C16.0672689%2028.4%2C14.6962689%2026.934%2C14.2782689%20C25.899%2C13.9822689%2024.811%2C14.2452689%2023.989%2C14.9502689%20C23.553%2C13.9362689%2022.979%2C13.0602689%2022.28%2C12.3382689%20C20.023%2C10.0052689%2016.933%2C9.37226889%2014.014%2C10.6462689%20C11.531%2C11.7302689%209.659%2C14.7182689%209.659%2C17.5962689%20C9.659%2C17.7702689%209.665%2C17.9432689%209.676%2C18.1142689%20C8.319%2C18.5732689%206%2C19.8752689%206%2C23.3972689%20C6%2C23.5492689%206.004%2C23.6962689%206.014%2C23.8382689%20C6.188%2C26.7162689%208.593%2C28.9732689%2011.486%2C28.9762689%20L29.034%2C28.9932689%20C29.084%2C28.9892689%2034%2C28.5192689%2034%2C23.4402689%20C34%2C19.5022689%2031.003%2C18.3142689%2029.594%2C17.9742689%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-account" parent="d-cloud" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#147EBA;strokeWidth=2;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#147EBA;container=1;recursiveResize=0;collapsible=0;" value="AWS account" vertex="1">
+          <mxGeometry x="30" y="90" width="1240" height="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="d-account-icon" parent="d-account" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FAWS-Account_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FAWS-Account_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%23E7157B%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M24.5%2C22%20C26.43%2C22%2028%2C23.57%2028%2C25.5%20C28%2C27.43%2026.43%2C29%2024.5%2C29%20C22.57%2C29%2021%2C27.43%2021%2C25.5%20C21%2C23.57%2022.57%2C22%2024.5%2C22%20L24.5%2C22%20Z%20M24.5%2C30%20C26.981%2C30%2029%2C27.981%2029%2C25.5%20C29%2C23.019%2026.981%2C21%2024.5%2C21%20C22.019%2C21%2020%2C23.019%2020%2C25.5%20C20%2C27.981%2022.019%2C30%2024.5%2C30%20L24.5%2C30%20Z%20M26.023%2C10.88%20L29.084%2C17%20L22.963%2C17%20L26.023%2C10.88%20Z%20M22.154%2C18%20L29.893%2C18%20C30.065%2C18%2030.227%2C17.91%2030.318%2C17.763%20C30.409%2C17.615%2030.417%2C17.432%2030.34%2C17.276%20L26.471%2C9.538%20C26.301%2C9.2%2025.746%2C9.2%2025.576%2C9.538%20L21.707%2C17.276%20C21.63%2C17.432%2021.638%2C17.615%2021.729%2C17.763%20C21.82%2C17.91%2021.981%2C18%2022.154%2C18%20L22.154%2C18%20Z%20M11%2C23%20L18%2C23%20L18%2C16%20L11%2C16%20L11%2C23%20Z%20M10.5%2C24%20L18.5%2C24%20C18.776%2C24%2019%2C23.776%2019%2C23.5%20L19%2C15.5%20C19%2C15.224%2018.776%2C15%2018.5%2C15%20L10.5%2C15%20C10.224%2C15%2010%2C15.224%2010%2C15.5%20L10%2C23.5%20C10%2C23.776%2010.224%2C24%2010.5%2C24%20L10.5%2C24%20Z%20M8%2C32%20L32%2C32%20L32%2C8%20L8%2C8%20L8%2C32%20Z%20M32.5%2C7%20L7.5%2C7%20C7.224%2C7%207%2C7.224%207%2C7.5%20L7%2C32.5%20C7%2C32.776%207.224%2C33%207.5%2C33%20L32.5%2C33%20C32.776%2C33%2033%2C32.776%2033%2C32.5%20L33%2C7.5%20C33%2C7.224%2032.776%2C7%2032.5%2C7%20L32.5%2C7%20Z%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-global" parent="d-account" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD344C;strokeWidth=1.5;verticalAlign=top;align=left;spacingTop=0;spacingLeft=14;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#A61B31;container=1;recursiveResize=0;collapsible=0;" value="" vertex="1">
+          <mxGeometry x="20" y="70" width="300" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="d-iam-user" parent="d-global" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" value="" vertex="1">
+          <mxGeometry x="55" y="215" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d-iam-user-label" parent="d-global" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="AWS Identity and&lt;br&gt;Access Management" vertex="1">
+          <mxGeometry x="8" y="279" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="d-iam-user-note" parent="d-global" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="deployment IAM user + policy&lt;br&gt;CloudFormation管理外" vertex="1">
+          <mxGeometry x="8" y="321" width="150" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="d-foundation" parent="d-global" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C92582;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#9E1F65;container=1;recursiveResize=0;collapsible=0;" value="WorkmateIamFoundationStack-managed IAM policies" vertex="1">
+          <mxGeometry x="15" y="500" width="270" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-runtime" parent="d-foundation" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Permissions boundary&lt;br&gt;workmate-runtime-boundary" vertex="1">
+          <mxGeometry x="20" y="50" width="230" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-bff" parent="d-foundation" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Permissions boundary&lt;br&gt;workmate-local-bff-boundary" vertex="1">
+          <mxGeometry x="20" y="105" width="230" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-enforcer" parent="d-foundation" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Permissions boundary&lt;br&gt;workmate-mmds-enforcer-boundary" vertex="1">
+          <mxGeometry x="20" y="160" width="230" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="d-region" parent="d-account" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#00A4A6;strokeWidth=2;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#007F80;container=1;recursiveResize=0;collapsible=0;" value="AWS Region — us-east-1" vertex="1">
+          <mxGeometry x="350" y="70" width="850" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="d-region-icon" parent="d-region" style="shape=image;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;imageAspect=0;image=data:image/svg+xml,%3Csvg%20width%3D%2240px%22%20height%3D%2240px%22%20viewBox%3D%220%200%2040%2040%22%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%3E%0A%20%20%20%20%3Ctitle%3EIcon-Architecture-Group%2F32%2FRegion_32%3C%2Ftitle%3E%0A%20%20%20%20%3Cg%20id%3D%22Icon-Architecture-Group%2F32%2FRegion_32%22%20stroke%3D%22none%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20id%3D%22Rectangle%22%20fill%3D%22%2300A4A6%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2240%22%20height%3D%2240%22%3E%3C%2Frect%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M14%2C20.026%20L14%2C11.026%20L29.293%2C11.026%20L25.146%2C15.172%20C24.951%2C15.368%2024.951%2C15.684%2025.146%2C15.88%20L29.293%2C20.026%20L14%2C20.026%20Z%20M26.207%2C15.526%20L30.854%2C10.88%20C30.996%2C10.736%2031.039%2C10.522%2030.962%2C10.335%20C30.885%2C10.148%2030.702%2C10.026%2030.5%2C10.026%20L14%2C10.026%20L14%2C8.97%20C14.596%2C8.76%2015.026%2C8.198%2015.026%2C7.531%20C15.026%2C6.687%2014.34%2C6%2013.495%2C6%20C12.65%2C6%2011.963%2C6.687%2011.963%2C7.531%20C11.963%2C8.201%2012.398%2C8.766%2013%2C8.973%20L13%2C33.026%20L10%2C33.026%20L10%2C34.026%20L17%2C34.026%20L17%2C33.026%20L14%2C33.026%20L14%2C21.026%20L30.5%2C21.026%20C30.702%2C21.026%2030.885%2C20.904%2030.962%2C20.717%20C31.039%2C20.53%2030.996%2C20.316%2030.854%2C20.172%20L26.207%2C15.526%20Z%22%20id%3D%22Fill-1%22%20fill%3D%22%23FFFFFF%22%3E%3C%2Fpath%3E%0A%20%20%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E;" value="" vertex="1">
+          <mxGeometry x="0" y="0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-s3" parent="d-region" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#3F8624;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="" vertex="1">
+          <mxGeometry x="77" y="215" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d-s3-label" parent="d-region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Amazon S3" vertex="1">
+          <mxGeometry x="25" y="277" width="160" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="d-s3-note" parent="d-region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="既存private CodeZip bucket&lt;br&gt;CloudFormation管理外" vertex="1">
+          <mxGeometry x="25" y="315" width="160" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cfn" parent="d-region" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" value="" vertex="1">
+          <mxGeometry x="450" y="150" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cfn-label" parent="d-region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="AWS CloudFormation" vertex="1">
+          <mxGeometry x="403" y="212" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cfn-note" parent="d-region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="change set / execute" vertex="1">
+          <mxGeometry x="403" y="250" width="150" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="d-agent-stack" parent="d-region" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C92582;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingTop=4;spacingLeft=52;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#9E1F65;container=1;recursiveResize=0;collapsible=0;" value="WorkmateAgentCoreStack — regional resources" vertex="1">
+          <mxGeometry x="35" y="380" width="780" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="d-agentcore" parent="d-agent-stack" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock_agentcore;" value="" vertex="1">
+          <mxGeometry x="67" y="155" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d-agentcore-label" parent="d-agent-stack" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Amazon Bedrock&lt;br&gt;AgentCore" vertex="1">
+          <mxGeometry x="20" y="217" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="d-agentcore-note" parent="d-agent-stack" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Runtime: workmate&lt;br&gt;CodeZip / protocolConfiguration=AGUI / PUBLIC" vertex="1">
+          <mxGeometry x="20" y="259" width="150" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="d-lambda" parent="d-agent-stack" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="" vertex="1">
+          <mxGeometry x="415" y="155" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d-lambda-label" parent="d-agent-stack" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="AWS Lambda" vertex="1">
+          <mxGeometry x="368" y="217" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="d-lambda-note" parent="d-agent-stack" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="MMDSv2 enforcer function&lt;br&gt;workmate-mmds-enforcer role" vertex="1">
+          <mxGeometry x="368" y="259" width="150" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cloudwatch" parent="d-agent-stack" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" value="" vertex="1">
+          <mxGeometry x="620" y="155" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cloudwatch-label" parent="d-agent-stack" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="Amazon CloudWatch" vertex="1">
+          <mxGeometry x="573" y="217" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cloudwatch-note" parent="d-agent-stack" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Lambda log group&lt;br&gt;PutLogEvents / workmate-mmds-enforcer role&lt;br&gt;retention: 7 days" vertex="1">
+          <mxGeometry x="573" y="253" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="d-user-s3" parent="d-account" source="d-iam-user" target="d-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-user-s3-label" parent="d-account" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="PutObject（CodeZip）" vertex="1">
+          <mxGeometry x="190" y="320" width="175" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="d-user-cfn" parent="d-account" source="d-iam-user" target="d-cfn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.2;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="296" />
+              <mxPoint x="330" y="248" />
+              <mxPoint x="800" y="248" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-cfn-stack" parent="d-region" source="d-cfn" target="d-custom-resource" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="568" y="178" />
+              <mxPoint x="568" y="405" />
+              <mxPoint x="478" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-s3-runtime" parent="d-region" source="d-agentcore" target="d-s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=1;entryY=0.7;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="549" />
+              <mxPoint x="200" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-s3-runtime-label" parent="d-region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="GetObject&lt;br&gt;workmate-runtime-execution role" vertex="1">
+          <mxGeometry x="205" y="315" width="175" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cfn-lambda" parent="d-region" source="d-custom-resource" target="d-lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-admin-foundation" parent="d1" source="foundation-admin" target="d-foundation-cfn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="1058" />
+              <mxPoint x="1030" y="1058" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-lambda-runtime" parent="d-agent-stack" source="d-lambda" target="d-agentcore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-lambda-logs" parent="d-agent-stack" source="d-lambda" target="d-cloudwatch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-global-group-icon" parent="d-global" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" value="" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="32" height="32" />
+        </mxCell>
+        <mxCell id="d-foundation-group-icon" parent="d-foundation" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" value="" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="32" height="32" />
+        </mxCell>
+        <mxCell id="d-agent-stack-group-icon" parent="d-agent-stack" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" value="" vertex="1">
+          <mxGeometry as="geometry" x="0" y="0" width="32" height="32" />
+        </mxCell>
+        <mxCell id="d-custom-resource" parent="d-agent-stack" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFF7FB;strokeColor=#C92582;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#232F3E;" value="Custom::AgentCoreMmdsV2&lt;br&gt;serviceToken → MMDSv2 Lambda" vertex="1">
+          <mxGeometry as="geometry" x="353" y="55" width="180" height="55" />
+        </mxCell>
+        <mxCell id="d-foundation-stack" parent="d-region" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" value="" vertex="1">
+          <mxGeometry as="geometry" x="600" y="770" width="56" height="56" />
+        </mxCell>
+        <mxCell id="d-foundation-stack-label" parent="d-region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="WorkmateIamFoundationStack" vertex="1">
+          <mxGeometry as="geometry" x="533" y="860" width="190" height="34" />
+        </mxCell>
+        <mxCell id="d-foundation-stack-note" parent="d-region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="CloudFormation Stack: us-east-1" vertex="1">
+          <mxGeometry as="geometry" x="553" y="902" width="150" height="52" />
+        </mxCell>
+        <mxCell id="d-lambda-runtime-label" parent="d-agent-stack" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=11;" value="Get/UpdateAgentRuntime&lt;br&gt;workmate-mmds-enforcer role" vertex="1">
+          <mxGeometry as="geometry" x="105" y="112" width="155" height="38" />
+        </mxCell>
+        <mxCell id="d-cfn-foundation" parent="d-region" source="d-foundation-cfn" target="d-foundation-stack" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-cfn-foundation-label" parent="d-region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="foundation change set / execute" vertex="1">
+          <mxGeometry as="geometry" x="400" y="758" width="190" height="28" />
+        </mxCell>
+        <mxCell id="d-script-user" parent="d1" source="deploy-script" target="d-iam-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="569" />
+              <mxPoint x="355" y="503" />
+              <mxPoint x="455" y="503" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-script-user-label" parent="d1" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=11;spacing=3;" value="AWS_DEPLOYMENT_&lt;br&gt;PROFILE" vertex="1">
+          <mxGeometry as="geometry" x="175" y="480" width="120" height="38" />
+        </mxCell>
+        <mxCell id="d-global-title" parent="d-global" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#B1273C;fontSize=14;fontStyle=1;" value="Account-global IAM" vertex="1">
+          <mxGeometry as="geometry" x="40" y="0" width="210" height="32" />
+        </mxCell>
+        <mxCell id="d-foundation-cfn" parent="d-region" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" value="" vertex="1">
+          <mxGeometry as="geometry" x="300" y="770" width="56" height="56" />
+        </mxCell>
+        <mxCell id="d-foundation-cfn-label" parent="d-region" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#232F3E;fontSize=12;" value="AWS CloudFormation" vertex="1">
+          <mxGeometry as="geometry" x="253" y="860" width="150" height="34" />
+        </mxCell>
+        <mxCell id="d-foundation-cfn-note" parent="d-region" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F2F3F3;strokeColor=none;fontFamily=Arial;fontSize=11;fontColor=#232F3E;spacing=8;" value="Foundation change set / execute" vertex="1">
+          <mxGeometry as="geometry" x="253" y="902" width="150" height="52" />
+        </mxCell>
+        <mxCell id="d-sts" parent="d-cloud" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#DD344C;strokeWidth=2;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#232F3E;spacing=8;" value="AWS Security Token Service (AWS STS)&lt;br&gt;principal: deployment IAM user / target: local BFF invocation role" vertex="1">
+          <mxGeometry x="160" y="16" width="400" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="d-script-sts" parent="d1" source="deploy-script" target="d-sts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1;exitY=0.2;entryX=0;entryY=0.65;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="552" />
+              <mxPoint x="325" y="146" />
+              <mxPoint x="510" y="146" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-toolchain-src" parent="dev" source="dev-box" target="runtime-src" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-agent-iam-scope" value="WorkmateAgentCoreStack — account-global IAM roles" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C92582;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingTop=2;spacingLeft=40;fontFamily=Arial;fontSize=11;fontStyle=1;fontColor=#9E1F65;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="d-global">
+          <mxGeometry x="15" y="38" width="270" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="d-agent-iam-scope-group-icon" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" vertex="1" parent="d-agent-iam-scope">
+          <mxGeometry x="0" y="0" width="32" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-role-local-bff" value="local BFF invocation role" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#232F3E;" vertex="1" parent="d-agent-iam-scope">
+          <mxGeometry x="15" y="50" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-role-runtime" value="runtime execution role" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#232F3E;" vertex="1" parent="d-agent-iam-scope">
+          <mxGeometry x="15" y="88" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-role-mmds" value="MMDS enforcer role" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#232F3E;" vertex="1" parent="d-agent-iam-scope">
+          <mxGeometry x="15" y="126" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d-sts-role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=block;endFill=1;exitX=0.8;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="d1" source="d-sts" target="d-role-local-bff">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="220" />
+              <mxPoint x="710" y="220" />
+              <mxPoint x="710" y="364" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-cfn-permission" value="AWS::Lambda::Permission&lt;br&gt;permission-only: CloudFormation principal&lt;br&gt;allows MMDSv2 Lambda invoke" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFF7FB;strokeColor=#C92582;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#232F3E;" vertex="1" parent="d-agent-stack">
+          <mxGeometry x="590" y="55" width="170" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="d-permission-association" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#232F3E;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=none;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" edge="1" parent="d-agent-stack" source="d-cfn-permission" target="d-lambda">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="84" />
+              <mxPoint x="560" y="172" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AWS draw.io Architecture"
+  short_description: "最新AWS公式アイコンで構成図を作成し多段レビュー"
+  default_prompt: "Use $aws-drawio-architecture to create and visually verify an AWS architecture diagram in draw.io."

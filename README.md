@@ -7,6 +7,7 @@
 - [`aws-cdk-cloudformation-design`](./aws-cdk-cloudformation-design/)
 - [`aws-cli-operations`](./aws-cli-operations/)
 - [`aws-cost-audit`](./aws-cost-audit/)
+- [`aws-drawio-architecture`](./aws-drawio-architecture/)
 - [`cognitive-rhythm-writing`](./cognitive-rhythm-writing/)（[出典](./cognitive-rhythm-writing/SOURCE.md)）
 - [`de-ai-ui`](./de-ai-ui/)
 - [`generate-docs`](./generate-docs/)
